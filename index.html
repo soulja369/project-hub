@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>soulja369 — Projects</title>
+<style>
+  :root{
+    color-scheme: light;
+    --surface-1:#fcfcfb; --page:#f9f9f7; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --ring:rgba(11,11,11,.10);
+    --s1:#2a78d6; --good:#0ca30c; --warn:#c98500;
+  }
+  [data-theme="dark"]{
+    color-scheme: dark;
+    --surface-1:#1a1a19; --page:#0d0d0d; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --ring:rgba(255,255,255,.10);
+    --s1:#3987e5; --good:#0ca30c; --warn:#c98500;
+  }
+  *{box-sizing:border-box; margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--page); color:var(--ink); padding:28px 18px; max-width:1000px; margin:0 auto; font-size:15px}
+  header{display:flex; align-items:center; gap:12px; margin-bottom:26px}
+  h1{font-size:22px; font-weight:700}
+  .sub{color:var(--ink-2); font-size:13.5px; margin-top:3px}
+  .spacer{flex:1}
+  .btn{background:var(--surface-1); border:1px solid var(--ring); color:var(--ink); border-radius:8px; padding:7px 12px; cursor:pointer; font-size:13px}
+  h2{font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:26px 0 12px; font-weight:600}
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px}
+  .card{background:var(--surface-1); border:1px solid var(--ring); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px; transition:transform .12s, border-color .12s}
+  .card:hover{transform:translateY(-2px); border-color:var(--s1)}
+  .card .top{display:flex; align-items:center; gap:10px}
+  .card .icon{font-size:22px}
+  .card .name{font-weight:700; font-size:16px}
+  .card .desc{color:var(--ink-2); font-size:13.5px; line-height:1.5; flex:1}
+  .badge{font-size:11px; padding:2px 9px; border-radius:99px; font-weight:600; margin-left:auto}
+  .badge.live{border:1px solid var(--good); color:var(--good)}
+  .badge.building{border:1px solid var(--warn); color:var(--warn)}
+  .badge.planned{border:1px solid var(--muted); color:var(--muted)}
+  .links{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px}
+  .links a{color:var(--s1); text-decoration:none; font-size:13px; border:1px solid var(--ring); border-radius:7px; padding:4px 10px}
+  .links a:hover{border-color:var(--s1)}
+  .quick{display:flex; gap:8px; flex-wrap:wrap}
+  .quick a{color:var(--ink-2); text-decoration:none; font-size:13px; background:var(--surface-1); border:1px solid var(--ring); border-radius:99px; padding:5px 13px}
+  .quick a:hover{color:var(--ink); border-color:var(--s1)}
+  footer{margin-top:34px; color:var(--muted); font-size:12px; text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Projects</h1><div class="sub">Built with Claude · soulja369.com</div></div>
+  <span class="spacer"></span>
+  <button class="btn" id="themeBtn">◐</button>
+</header>
+
+<h2>Active projects</h2>
+<div class="cards" id="cards"></div>
+
+<h2>Homelab quick links</h2>
+<div class="quick" id="quick"></div>
+
+<footer>Add a project: edit the PROJECTS array in this file — one entry per card.</footer>
+
+<script>
+/* ============================================================
+   EDIT HERE — one object per project card.
+   status: 'live' | 'building' | 'planned'
+   ============================================================ */
+const PROJECTS = [
+  {
+    icon:'🏋️', name:'Training Performance System', status:'live',
+    desc:'Workout programming, session logging, and health tracking for Daniel & wife — muscle-map planner, gym tracker with auto progression, and a per-person dashboard (weight, nutrition, supplements, labs).',
+    links:[
+      ['Dashboard','https://fit.soulja369.com/dashboard.html'],
+      ['Tracker','https://fit.soulja369.com/tracker.html'],
+      ['Muscle board','https://fit.soulja369.com/index.html'],
+    ],
+  },
+  {
+    icon:'✅', name:'FamilyTask App', status:'planned',
+    desc:'Family productivity & rewards system. Placeholder — gets its own repo, subdomain, and card when it ships.',
+    links:[],
+  },
+  {
+    icon:'🏠', name:'Home Automation', status:'building',
+    desc:'Home Assistant, Zigbee, WLED, Frigate — the smart-home stack. Candidate bridge for Withings scale data into the fitness dashboard.',
+    links:[['Home Assistant','https://hass.soulja369.com']],
+  },
+];
+
+/* Homelab shortcuts — label, url */
+const QUICK = [
+  ['Plex','https://plex.soulja369.com'],
+  ['Overseerr','https://seerr.soulja369.com'],
+  ['Sonarr','https://sonarr.soulja369.com'],
+  ['Radarr','https://radarr.soulja369.com'],
+  ['Tautulli','https://tautulli.soulja369.com'],
+  ['Frigate','https://frigate.soulja369.com'],
+  ['Vaultwarden','https://vault.soulja369.com'],
+  ['Home Assistant','https://hass.soulja369.com'],
+];
+
+/* ============================================================ */
+document.getElementById('cards').innerHTML = PROJECTS.map(p=>`
+  <div class="card">
+    <div class="top"><span class="icon">${p.icon}</span><span class="name">${p.name}</span>
+      <span class="badge ${p.status}">${p.status}</span></div>
+    <div class="desc">${p.desc}</div>
+    ${p.links.length?`<div class="links">${p.links.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</div>`:''}
+  </div>`).join('');
+
+document.getElementById('quick').innerHTML = QUICK.map(([t,u])=>`<a href="${u}">${t}</a>`).join('');
+
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  document.documentElement.dataset.theme = document.documentElement.dataset.theme==='dark'?'light':'dark';
+});
+if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme='dark';
+</script>
+</body>
+</html>
